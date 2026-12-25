@@ -5,6 +5,7 @@
 #include "Util/Input.hpp"
 #include "Util/Keycode.hpp"
 #include "Util/Logger.hpp"
+#include "Util/Time.hpp"
 
 void App::Start() {
     LOG_TRACE("Start");
@@ -24,9 +25,30 @@ void App::Start() {
 void App::Update() {
     
     m_Renderer.Update();
-    
 
 
+
+    float move_speed = 200.0f;
+    if (Util::Input::IsKeyPressed(Util::Keycode::W)) {
+        auto dt = Util::Time::GetDeltaTimeMs() / 1000.0f;
+
+        m_Player->m_Transform.translation.y += move_speed * dt;
+    }
+    if (Util::Input::IsKeyPressed(Util::Keycode::A)) {
+        auto dt = Util::Time::GetDeltaTimeMs() / 1000.0f;
+
+        m_Player->m_Transform.translation.x -= move_speed * dt;
+    }
+    if (Util::Input::IsKeyPressed(Util::Keycode::S)) {
+        auto dt = Util::Time::GetDeltaTimeMs() / 1000.0f;
+
+        m_Player->m_Transform.translation.y -= move_speed * dt;
+    }
+    if (Util::Input::IsKeyPressed(Util::Keycode::D)) {
+        auto dt = Util::Time::GetDeltaTimeMs() / 1000.0f;
+
+        m_Player->m_Transform.translation.x += move_speed * dt;
+    }
     
     /*
      * Do not touch the code below as they serve the purpose for

@@ -5,6 +5,7 @@
 #include "Util/GameObject.hpp"
 #include "Util/Renderer.hpp"
 #include <memory>
+#include "Characters/Player.hpp"
 
 class App {
 public:
@@ -28,7 +29,7 @@ private:
 private:
     State m_CurrentState = State::START;
     Util::Renderer m_Renderer;
-    std::shared_ptr<Util::GameObject> m_Player;
+    std::shared_ptr<Player> m_Player;
 };
 
 #endif

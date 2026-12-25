@@ -2,6 +2,9 @@
 #define APP_HPP
 
 #include "pch.hpp" // IWYU pragma: export
+#include "Util/GameObject.hpp"
+#include "Util/Renderer.hpp"
+#include <memory>
 
 class App {
 public:
@@ -24,6 +27,8 @@ private:
 
 private:
     State m_CurrentState = State::START;
+    Util::Renderer m_Renderer;
+    std::shared_ptr<Util::GameObject> m_Player;
 };
 
 #endif

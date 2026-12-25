@@ -1,5 +1,6 @@
 #include "App.hpp"
 
+#include <iostream>
 #include "Util/Image.hpp"
 #include "Util/Input.hpp"
 #include "Util/Keycode.hpp"
@@ -7,12 +8,25 @@
 
 void App::Start() {
     LOG_TRACE("Start");
+    std::cout << "Game Start" << std::endl;
     m_CurrentState = State::UPDATE;
+
+    //載入Player圖片
+    auto image = std::make_shared<Util::Image>(
+    RESOURCE_DIR "/Images/Characters/player.png"
+    );
+    m_Player = std::make_shared<Util::GameObject>(image, 1.0f);
+
+    //將Player加入繪製管理清單
+    m_Renderer.AddChild(m_Player);
 }
 
 void App::Update() {
     
-    //TODO: do your things here and delete this line <3
+    m_Renderer.Update();
+    
+
+
     
     /*
      * Do not touch the code below as they serve the purpose for

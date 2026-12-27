@@ -6,18 +6,24 @@
 #include "Util/Keycode.hpp"
 #include "Util/Logger.hpp"
 #include "Controllers/PlayerController.hpp"
+#include "Util/Animation.hpp"
+
 
 void App::Start() {
     LOG_TRACE("Start");
     std::cout << "Game Start" << std::endl;
     m_CurrentState = State::UPDATE;
 
+
+
     //載入Player圖片
     auto image = std::make_shared<Util::Image>(
-    RESOURCE_DIR "/Images/Characters/player.png"
+    RESOURCE_DIR "/Images/Characters/Knight/idle/00.png"
     );
 
     m_Player = std::make_shared<Player>(image, 1.0f, 200.f);
+
+
 
     //將Player加入繪製管理清單
     m_Renderer.AddChild(m_Player);

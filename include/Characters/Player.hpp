@@ -4,9 +4,11 @@
 
 class Player : public Character {
 public:
+
     Player(std::shared_ptr<Util::Image> imagePath,float zindex ,float speed);
+protected:
 private:
-private:
+
 
 };
 

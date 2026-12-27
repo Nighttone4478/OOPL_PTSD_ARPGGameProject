@@ -10,11 +10,14 @@ float PlayerController::Getdt() {
 }
 
 
+
+
 void PlayerController::Update(Player &player) {
     glm::vec2 direction{0.0f,0.0f};
-    auto speed = player.GetSpeed();
+
 
     auto dt = Getdt();
+
 
     if (Util::Input::IsKeyPressed(Util::Keycode::W)) {
         direction.y += 1.0f;
@@ -32,7 +35,11 @@ void PlayerController::Update(Player &player) {
         direction.x += 1.0f;
     }
 
+
+
     player.Move(direction,dt);
+    player.MoveAnimation(direction);
+
 
 
 }

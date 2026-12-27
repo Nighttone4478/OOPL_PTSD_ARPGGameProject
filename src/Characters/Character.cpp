@@ -13,7 +13,7 @@ void Character::Move(glm::vec2 direction, float dt) {
     if (glm::length(direction) > 0 ) {
         direction = glm::normalize(direction);
     }
-    this->m_Transform.translation = direction * m_Speed * dt;
+    this->m_Transform.translation += direction * m_Speed * dt;
 }
 
 

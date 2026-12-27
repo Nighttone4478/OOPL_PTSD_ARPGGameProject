@@ -32,7 +32,7 @@ void PlayerController::Update(Player &player) {
         direction.x += 1.0f;
     }
 
-    player.m_Transform.translation += speed * direction * dt;
+    player.Move(direction,dt);
 
 
 }

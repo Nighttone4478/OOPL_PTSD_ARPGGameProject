@@ -32,12 +32,6 @@ const std::string directions[3][3] = {
 
 class Character : public Util::GameObject {
 public:
-    FacingDirection m_facingDirection;
-    AnimationState m_animationState;
-    FacingDirection m_lastFacingDirection;
-    std::vector<std::string> paths;
-    std::shared_ptr<Util::Animation> animation;
-
 
     void Move(glm::vec2 direction, float dt);
     void MoveAnimation(glm::vec2 direction);
@@ -47,6 +41,11 @@ public:
 protected:
 private:
     float m_Speed;
+    FacingDirection m_facingDirection;
+    AnimationState m_animationState;
+    FacingDirection m_lastFacingDirection;
+    std::vector<std::string> paths;
+    std::shared_ptr<Util::Animation> animation;
 };
 
 #endif

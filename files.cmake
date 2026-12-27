@@ -3,7 +3,7 @@ set(SRC_FILES
 
         Characters/Character.cpp
         Characters/Player.cpp
-
+        Characters/Enemy.cpp
         Controllers/PlayerController.cpp
 )
 
@@ -12,7 +12,7 @@ set(INCLUDE_FILES
 
         Characters/Character.hpp
         Characters/Player.hpp
-
+        Characters/Enemy.hpp
         Controllers/PlayerController.hpp
 )
 

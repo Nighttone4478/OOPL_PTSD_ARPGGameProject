@@ -9,6 +9,7 @@ Character::Character(const std::shared_ptr<Util::Image> &imagePath, float zindex
     : GameObject(imagePath,zindex){
     m_Speed = speed;
     m_facingDirection = FacingDirection::Down;
+    m_lastFacingDirection = FacingDirection::Down;
     m_animationState = AnimationState::Idle;
 
 }
@@ -19,9 +20,9 @@ void Character::MoveAnimation(glm::vec2 direction) {
     auto facing = directions[static_cast<int>(direction.y) + 1][static_cast<int>(direction.x) + 1];
 
 
-    m_facingDirection = FacingDirection(static_cast<int>(direction.y) + 1  * 2  + static_cast<int>(direction.x) + 1);
+    m_facingDirection = FacingDirection((static_cast<int>(direction.y) + 1 ) * 2  + static_cast<int>(direction.x) + 1);
 
-    if (m_facingDirection != m_lastFacingDirection){
+    if (!animation || m_facingDirection != m_lastFacingDirection){
         paths.clear();
         for (int i = 0 ; i < 11 ; i ++) {
             std::string frame = (i < 10 ? "0" : "") + std::to_string(i);

@@ -6,6 +6,7 @@
 #include "Util/Renderer.hpp"
 #include <memory>
 #include "Characters/Player.hpp"
+#include "Controllers/PlayerController.hpp"
 
 class App {
 public:
@@ -30,6 +31,7 @@ private:
     State m_CurrentState = State::START;
     Util::Renderer m_Renderer;
     std::shared_ptr<Player> m_Player;
+    PlayerController m_playercontroller;
 };
 
 #endif

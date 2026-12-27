@@ -21,15 +21,16 @@ void App::Start() {
 
     //將Player加入繪製管理清單
     m_Renderer.AddChild(m_Player);
+
 }
 
 void App::Update() {
     
-    m_Renderer.Update();
 
-    PlayerController m_playercontroller;
+
     m_playercontroller.Update(*m_Player);
 
+    m_Renderer.Update();
 
     /*
      * Do not touch the code below as they serve the purpose for

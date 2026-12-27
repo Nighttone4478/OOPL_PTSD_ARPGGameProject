@@ -17,6 +17,6 @@ void Character::Move(glm::vec2 direction, float dt) {
 }
 
 
-const float Character::GetSpeed() {
+float Character::GetSpeed() const{
     return m_Speed;
 }
